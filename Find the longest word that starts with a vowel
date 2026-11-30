@@ -1,0 +1,16 @@
+string[] words = { "apple", "orange", "banana", "umbrella" };
+
+string longest = "";
+
+foreach (string word in words)
+{
+    char c = char.ToLower(word[0]);
+
+    if ("aeiou".Contains(c) &&
+        word.Length > longest.Length)
+    {
+        longest = word;
+    }
+}
+
+Console.WriteLine(longest);
