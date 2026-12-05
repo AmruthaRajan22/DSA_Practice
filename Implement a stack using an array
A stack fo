@@ -1,0 +1,14 @@
+int[] stack = new int[5];
+int top = -1;
+
+// Push
+stack[++top] = 10;
+stack[++top] = 20;
+stack[++top] = 30;
+
+// Pop
+Console.WriteLine(stack[top]);
+top--;
+
+// Peek
+Console.WriteLine(stack[top]);
