@@ -1,0 +1,33 @@
+using System;
+
+class Program
+{
+    static int[,] graph =
+    {
+        { 0, 1, 1, 0 },
+        { 1, 0, 0, 1 },
+        { 1, 0, 0, 1 },
+        { 0, 1, 1, 0 }
+    };
+
+    static bool[] visited = new bool[4];
+
+    static void DFS(int node)
+    {
+        visited[node] = true;
+        Console.Write(node + " ");
+
+        for (int i = 0; i < 4; i++)
+        {
+            if (graph[node, i] == 1 && !visited[i])
+            {
+                DFS(i);
+            }
+        }
+    }
+
+    static void Main()
+    {
+        DFS(0);
+    }
+}
