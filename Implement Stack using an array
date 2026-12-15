@@ -1,0 +1,25 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        int[] stack = new int[5];
+        int top = -1;
+
+        // Push
+        stack[++top] = 10;
+        stack[++top] = 20;
+        stack[++top] = 30;
+
+        // Pop
+        Console.WriteLine("Removed: " + stack[top]);
+        top--;
+
+        // Display
+        for (int i = top; i >= 0; i--)
+        {
+            Console.WriteLine(stack[i]);
+        }
+    }
+}
