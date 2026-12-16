@@ -1,0 +1,29 @@
+using System;
+
+class Program
+{
+    static int Search(int[] arr, int low, int high, int target)
+    {
+        if (low > high)
+            return -1;
+
+        int mid = (low + high) / 2;
+
+        if (arr[mid] == target)
+            return mid;
+
+        if (arr[mid] < target)
+            return Search(arr, mid + 1, high, target);
+
+        return Search(arr, low, mid - 1, target);
+    }
+
+    static void Main()
+    {
+        int[] arr = { 10, 20, 30, 40, 50 };
+
+        int result = Search(arr, 0, arr.Length - 1, 40);
+
+        Console.WriteLine("Index: " + result);
+    }
+}
