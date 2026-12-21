@@ -1,0 +1,35 @@
+using System;
+
+class Node
+{
+    public int data;
+    public Node next;
+
+    public Node(int value)
+    {
+        data = value;
+        next = null;
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Node head = new Node(20);
+        head.next = new Node(30);
+
+        Node newNode = new Node(10);
+
+        newNode.next = head;
+        head = newNode;
+
+        Node current = head;
+
+        while (current != null)
+        {
+            Console.Write(current.data + " ");
+            current = current.next;
+        }
+    }
+}
