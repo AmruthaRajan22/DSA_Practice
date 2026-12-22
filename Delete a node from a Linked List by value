@@ -1,0 +1,53 @@
+using System;
+
+class Node
+{
+    public int data;
+    public Node next;
+
+    public Node(int value)
+    {
+        data = value;
+        next = null;
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Node head = new Node(10);
+        head.next = new Node(20);
+        head.next.next = new Node(30);
+
+        int target = 20;
+
+        if (head != null && head.data == target)
+        {
+            head = head.next;
+        }
+        else
+        {
+            Node current = head;
+
+            while (current != null && current.next != null)
+            {
+                if (current.next.data == target)
+                {
+                    current.next = current.next.next;
+                    break;
+                }
+
+                current = current.next;
+            }
+        }
+
+        Node temp = head;
+
+        while (temp != null)
+        {
+            Console.Write(temp.data + " ");
+            temp = temp.next;
+        }
+    }
+}
