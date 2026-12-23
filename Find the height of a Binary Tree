@@ -1,0 +1,37 @@
+using System;
+
+class Node
+{
+    public int data;
+    public Node left, right;
+
+    public Node(int value)
+    {
+        data = value;
+    }
+}
+
+class Program
+{
+    static int Height(Node root)
+    {
+        if (root == null)
+            return 0;
+
+        int leftHeight = Height(root.left);
+        int rightHeight = Height(root.right);
+
+        return 1 + Math.Max(leftHeight, rightHeight);
+    }
+
+    static void Main()
+    {
+        Node root = new Node(1);
+
+        root.left = new Node(2);
+        root.right = new Node(3);
+        root.left.left = new Node(4);
+
+        Console.WriteLine(Height(root));
+    }
+}
