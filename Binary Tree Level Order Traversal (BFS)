@@ -1,0 +1,52 @@
+using System;
+using System.Collections.Generic;
+
+class Node
+{
+    public int data;
+    public Node left, right;
+
+    public Node(int value)
+    {
+        data = value;
+    }
+}
+
+class Program
+{
+    static void BFS(Node root)
+    {
+        if (root == null)
+            return;
+
+        Queue<Node> q = new Queue<Node>();
+
+        q.Enqueue(root);
+
+        while (q.Count > 0)
+        {
+            Node current = q.Dequeue();
+
+            Console.Write(current.data + " ");
+
+            if (current.left != null)
+                q.Enqueue(current.left);
+
+            if (current.right != null)
+                q.Enqueue(current.right);
+        }
+    }
+
+    static void Main()
+    {
+        Node root = new Node(1);
+
+        root.left = new Node(2);
+        root.right = new Node(3);
+
+        root.left.left = new Node(4);
+        root.left.right = new Node(5);
+
+        BFS(root);
+    }
+}
