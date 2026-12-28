@@ -1,0 +1,48 @@
+using System;
+
+class MyQueue
+{
+    int[] arr = new int[5];
+    int front = 0;
+    int rear = -1;
+
+    public void Enqueue(int value)
+    {
+        if (rear == arr.Length - 1)
+        {
+            Console.WriteLine("Queue Full");
+            return;
+        }
+
+        arr[++rear] = value;
+    }
+
+    public int Dequeue()
+    {
+        if (IsEmpty())
+            throw new InvalidOperationException("Queue is empty");
+
+        return arr[front++];
+    }
+
+    public bool IsEmpty()
+    {
+        return front > rear;
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        MyQueue q = new MyQueue();
+
+        q.Enqueue(10);
+        q.Enqueue(20);
+        q.Enqueue(30);
+
+        Console.WriteLine(q.Dequeue());
+        Console.WriteLine(q.Dequeue());
+        Console.WriteLine(q.IsEmpty());
+    }
+}
