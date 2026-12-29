@@ -1,0 +1,55 @@
+using System;
+
+class MyStack
+{
+    int[] arr = new int[5];
+    int top = -1;
+
+    public void Push(int value)
+    {
+        if (top == arr.Length - 1)
+        {
+            Console.WriteLine("Stack Overflow");
+            return;
+        }
+
+        arr[++top] = value;
+    }
+
+    public int Pop()
+    {
+        if (IsEmpty())
+            throw new InvalidOperationException("Stack Underflow");
+
+        return arr[top--];
+    }
+
+    public int Peek()
+    {
+        if (IsEmpty())
+            throw new InvalidOperationException("Stack is empty");
+
+        return arr[top];
+    }
+
+    public bool IsEmpty()
+    {
+        return top == -1;
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        MyStack s = new MyStack();
+
+        s.Push(10);
+        s.Push(20);
+        s.Push(30);
+
+        Console.WriteLine(s.Peek());
+        Console.WriteLine(s.Pop());
+        Console.WriteLine(s.IsEmpty());
+    }
+}
